@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Plasma from "../components/Plasma";
 import { CardChanging } from "./home_components/card_changing";
+import GradualBlur from "~/components/GradualBlur";
 
 export function Index() {
   const [scrollY, setScrollY] = useState(0);
@@ -12,7 +13,9 @@ export function Index() {
   }, []);
 
   return (
-    <div className="relative bg-black w-full h-[300vh] overflow-hidden">
+    <div className="relative bg-black w-full h-[300vh] overflow-y-scroll snap-y snap-mandatory h-screen">
+      
+
       <div
         className="fixed top-0 left-0 w-full h-screen"
         style={{
@@ -28,7 +31,36 @@ export function Index() {
           mouseInteractive={false}
         />
       </div>
+      <GradualBlur
+      target="page"
+      position="top"
+      height="8rem"
+      animated="scroll"
+      duration="1s"
+      easing="ease-out"
+      strength={2}
+      divCount={5}
+      curve="bezier"
+      exponential={true}
+      opacity={1}
+      />
+
       <CardChanging />
+      
+      <GradualBlur
+      target="page"
+      position="bottom"
+      height="8rem"
+      animated="scroll"
+      duration="1s"
+      easing="ease-out"
+      strength={2}
+      divCount={5}
+      curve="bezier"
+      exponential={true}
+      opacity={1}
+
+      />
       
     </div>
   );
